@@ -47,3 +47,17 @@ I used three main moments:
 - On the untouched test set, the recommended model (Moment B, balanced logistic regression, without Gender) scored a macro F1 of 0.65 and a Dropout recall of 0.67, almost the same Dropout recall as the full-year model (0.68).
 - The strongest signals were 1st semester courses passed relative to courses enrolled (pass rate), semester 1 grades, and whether tuition fees were up to date. Grades at admission had almost no weight.
 - The zero-grade feature I engineered added almost nothing in macro F1 (from 0.680 to 0.682), which is a 0.002 change and is within the normal variation, because other semester 1 columns had the same information.
+
+## Fairness
+- I measured Dropout recall for each gender separately. The model was able to catch 66% of female dropouts, and 76% of male dropouts, so female students were more frequently missed.
+- I removed the Gender feature, and the gap between the two genders shrank by more than half (from 10 points to 4). The female dropout recall increased to 0.68, and the male dropout recall reduced to 0.72.
+- Macro F1 was barely changed (from 0.680 to 0.676). A 4-point gap remains, possibly due to chance or to other columns linked to gender.
+
+## Limitations
+- The timing of the financial columns is unknown. If they were recorded later, Moment A would be optimistic which is a possible data leakage.
+- A 4-point fairness gap remains, possibly carried by other features linked to gender.
+- Enrolled is the hardest to predict, with an F1 of 0.44.
+- The data comes from a single institution, a university in Portugal, so the results may not apply somewhere else.
+- The model shows which features predict dropout, not what causes it.
+- Some categories have only a few students, so their weights are unreliable.
+
