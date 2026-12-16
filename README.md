@@ -61,3 +61,17 @@ I used three main moments:
 - The model shows which features predict dropout, not what causes it.
 - Some categories have only a few students, so their weights are unreliable.
 
+## Project structure
+
+- `Data/data.csv`: the dataset
+- `Notebooks/01_exploration.ipynb`: data exploration (class balance, dropouts vs graduates, zero grades, financial factors)
+- `Notebooks/02_baseline_model.ipynb`: train/test split, baseline, first logistic regression
+- `Notebooks/03_model_comparison.ipynb`: cross-validation, model comparison, class weights, test evaluation
+- `Notebooks/04_early_prediction.ipynb`: the three moments, leakage check, zero-grade feature
+- `Notebooks/05_explain_and_fairness.ipynb`: model weights, fairness check, final test of the recommended model
+
+## How to run
+
+1. Install Python with pandas, scikit-learn and matplotlib (for example, through Anaconda).
+2. Clone this repository.
+3. Open the notebooks in Jupyter and run them in order, from 01 to 05.
