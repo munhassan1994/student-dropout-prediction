@@ -30,3 +30,20 @@ I used three main moments:
 - I added a zero grade feature to check for relevance.
 - I examined the model's weights to see which features push predictions towards or away from Dropout.
 - I conducted a fairness check to compare Dropout recall for female and male students, then tested removing Gender.
+## Results
+- The baseline model produced a macro F1 of 0.22, compared with 0.70 for balanced logistic regression in cross-validation.
+
+**Early prediction (cross-validation):**
+
+| Moment | Macro F1 (CV) | Dropout recall | Enrolled recall |
+|---|---|---|---|
+| A: enrollment | 0.567 | 0.59 | 0.49 |
+| B: + semester 1 | 0.680 | 0.71 | 0.55 |
+| C: + semester 2 | 0.710 | 0.74 | 0.60 |
+
+
+- At enrollment, macro F1 ranges from 0.52 to 0.57, depending on whether fee and debt information is available.
+- Moment B reaches about 96% of the full model's macro F1 (0.68 vs 0.71), a whole semester earlier.
+- On the untouched test set, the recommended model (Moment B, balanced logistic regression, without Gender) scored a macro F1 of 0.65 and a Dropout recall of 0.67, almost the same Dropout recall as the full-year model (0.68).
+- The strongest signals were 1st semester courses passed relative to courses enrolled (pass rate), semester 1 grades, and whether tuition fees were up to date. Grades at admission had almost no weight.
+- The zero-grade feature I engineered added almost nothing in macro F1 (from 0.680 to 0.682), which is a 0.002 change and is within the normal variation, because other semester 1 columns had the same information.
